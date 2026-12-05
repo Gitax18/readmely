@@ -9,3 +9,16 @@ vulnerabilities:
       Nothing in the image loads the library: the node binary links only libc, libstdc++, libgcc_s,
       libm, libdl and libpthread, and bundles its own zstd. Remove this when Dependabot bumps the
       distroless digest to a build with the fix.
+  - id: CVE-2026-107494
+    expired_at: 2026-12-19
+    statement: >-
+      libssl3t64 in the distroless Node.js base image. Debian has fixed it (3.5.10-1~deb13u1), but
+      no distroless build includes the fix yet, and the image has no package manager to upgrade it.
+      Nothing in the image loads the library: the node binary does not link libssl and bundles its
+      own OpenSSL. The flaw is in OpenSSL's QUIC stack, which Node does not use. Remove this when
+      Dependabot bumps the distroless digest to a build with the fix.
+  - id: CVE-2026-124709
+    expired_at: 2026-12-19
+    statement: >-
+      Same package and reasoning as CVE-2026-107494: a QUIC flaw in libssl3t64, which nothing in
+      the image loads. Remove it together with that exception.
