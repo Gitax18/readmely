@@ -21,7 +21,7 @@ describe("buildCsp", () => {
     const dev = buildCsp("abc123", true);
     expect(directive(dev, "script-src")).toContain("'unsafe-eval'");
     expect(directive(dev, "connect-src")).toContain("ws:");
-    expect(directive(prod, "connect-src")).toBe("connect-src 'self'");
+    expect(directive(prod, "connect-src")).toBe("connect-src 'self' https://a.gitanshu.me");
   });
 
   it.each([
@@ -34,8 +34,8 @@ describe("buildCsp", () => {
     expect(directive(prod, d.split(" ")[0]!)).toBe(d);
   });
 
-  it("never allows wildcard or remote sources", () => {
-    expect(prod).not.toMatch(/\*|https?:\/\//);
+  it("allows no wildcard and no remote source but the analytics server", () => {
+    expect(prod.replaceAll("https://a.gitanshu.me", "")).not.toMatch(/\*|https?:\/\//);
   });
 });
 
