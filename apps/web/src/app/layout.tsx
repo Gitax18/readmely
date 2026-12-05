@@ -44,6 +44,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: themeScript }}
         />
+        {/* tally: self-hosted, cookie-free analytics. It sends nothing on localhost or in
+            automated browsers. Open any page once with ?tally=ignore to stop counting your own
+            visits; ?tally=track undoes it. */}
+        <script
+          defer
+          src="https://a.gitanshu.me/s/5gtc7bghoy.js"
+          nonce={nonce}
+          suppressHydrationWarning
+        />
       </head>
       <body className="min-h-screen font-sans antialiased">
         <MotionProvider nonce={nonce}>{children}</MotionProvider>
