@@ -1,7 +1,7 @@
 # Next.js web image. Build from the repository root:
 #   docker build -f infra/docker/web.Dockerfile -t readmely/web:dev .
 
-FROM node:24.22.3-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS build
+FROM node:24.23.0-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS build
 # pnpm is pinned to the version in package.json; the release-age and
 # install-script policies in pnpm-workspace.yaml apply here too.
 RUN npm install --global --ignore-scripts pnpm@12.10.1
@@ -15,7 +15,7 @@ COPY apps/web/ ./
 RUN pnpm run build
 
 # Runtime: distroless Node. No shell, no npm, no package manager; non-root (65532).
-FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:39b0407357c9fadf1a9708d22088f02de21f0e1e8a688474eea2d8701e7d5693
+FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:5fdb66b60fd1637afb585b529db7d4a3c58df77d6deecae93e6fb918844497fe
 WORKDIR /app
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
