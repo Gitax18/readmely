@@ -20,7 +20,7 @@ x-hardening: &hardening
 services:
   caddy:
     <<: *hardening
-    image: caddy:2.11.8-alpine@sha256:f6228111e5fafa1a5238258d0858e103f10599b8d1659a146e7726681a002bb9
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     mem_limit: 64m
     cap_add: [NET_BIND_SERVICE]
     environment:
@@ -45,7 +45,7 @@ services:
 
   postgres:
     <<: *hardening
-    image: pgvector/pgvector:0.8.1-pg17@sha256:3e8b3adfd27b5707128f60956f62a793c3c9326ea8cfaf0eab7adccb5d700b21
+    image: pgvector/pgvector:0.8.7-pg17@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
     mem_limit: 384m
     # Postgres needs a writable root for its socket and run files.
     read_only: false
@@ -68,7 +68,7 @@ services:
 
   redis:
     <<: *hardening
-    image: redis:8.2.11-alpine@sha256:da23c2478319ceb4903857d77a2fd7aa5137d9e9d4c8165dafbacedac6403e95
+    image: redis:8.2.12-alpine@sha256:5e9ef054b1f251c142f0a53df4e3dba564aa7add60039bade65cf7e53cb8faa0
     mem_limit: 96m
     # Runs as the image's redis user from the start, so it needs no capabilities at all.
     user: redis
